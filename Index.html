@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>90 Plus Coffee — TV Digital Menu Board</title>
+<style>
+  :root {
+    --forest: #143625;
+    --forest-deep: #0b2016;
+    --forest-card: #19422e;
+    --cinnamon: #a47148;
+    --cinnamon-light: #f4ebe3;
+    --cream: #faf7f4;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--forest-deep);
+    color: var(--white);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+  }
+  .tv-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    padding: 2.2vh 3vw;
+    background: radial-gradient(circle at top right, #1d4d35 0%, var(--forest-deep) 75%);
+  }
+  /* Top Header */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.6vh;
+    border-bottom: 4px solid var(--cinnamon);
+    flex-shrink: 0;
+  }
+  .brand-block h1 {
+    font-size: clamp(1.8rem, 3.2vw, 3.4rem);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    line-height: 1.05;
+  }
+  .brand-block p {
+    font-size: clamp(0.9rem, 1.3vw, 1.35rem);
+    color: var(--cinnamon-light);
+    margin-top: 0.4vh;
+    letter-spacing: 0.08em;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 1vw;
+  }
+  .pill-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 0.9vh 1.3vw;
+    border-radius: 999px;
+    font-size: clamp(0.85rem, 1.1vw, 1.15rem);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .pill-btn:hover, .pill-btn.active {
+    background: var(--cinnamon);
+    border-color: var(--cinnamon);
+    color: var(--white);
+  }
+  /* Slide Stage */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.2vh 0 1.4vh;
+    min-height: 0;
+  }
+  .slide-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.8vh;
+  }
+  .slide-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2vw;
+  }
+  .slide-title-en {
+    font-size: clamp(1.6rem, 2.7vw, 2.9rem);
+    font-weight: 800;
+    color: var(--cinnamon-light);
+  }
+  .slide-title-am {
+    font-size: clamp(1.3rem, 2.2vw, 2.3rem);
+    font-weight: 700;
+    color: var(--cinnamon);
+  }
+  .slide-counter {
+    font-size: clamp(1rem, 1.3vw, 1.4rem);
+    color: var(--cinnamon-light);
+    font-weight: 700;
+    background: rgba(255,255,255,0.08);
+    padding: 0.6vh 1.2vw;
+    border-radius: 999px;
+  }
+  .items-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.4vh 2.2vw;
+    align-content: start;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .items-grid.fade-out {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .menu-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(244, 235, 227, 0.16);
+    border-left: 6px solid var(--cinnamon);
+    border-radius: 14px;
+    padding: 1.4vh 1.6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+  }
+  .item-names {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3vh;
+  }
+  .name-primary {
+    font-size: clamp(1.15rem, 1.75vw, 1.9rem);
+    font-weight: 800;
+    color: var(--white);
+  }
+  .name-secondary {
+    font-size: clamp(0.95rem, 1.35vw, 1.45rem);
+    color: var(--cinnamon-light);
+    opacity: 0.9;
+  }
+  .price-tag {
+    background: var(--cinnamon);
+    color: var(--white);
+    font-size: clamp(1.15rem, 1.75vw, 1.9rem);
+    font-weight: 900;
+    padding: 0.8vh 1.3vw;
+    border-radius: 12px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  /* Progress Bar & Dots */
+  footer {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+  }
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--cinnamon);
+    transition: width 0.1s linear;
+  }
+  .footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: clamp(0.85rem, 1.1vw, 1.15rem);
+    color: var(--cinnamon-light);
+  }
+  .dots {
+    display: flex;
+    gap: 0.6vw;
+  }
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .dot.active {
+    width: 38px;
+    background: var(--cinnamon);
+  }
+</style>
+</head>
+<body>
+<div class="tv-shell">
+  <header>
+    <div class="brand-block">
+      <h1>90 PLUS COFFEE  •  90 ፕላስ ቡና</h1>
+      <p>ADDIS ABABA  •  SPECIALTY COFFEE  •  PRICES IN ETB / ብር</p>
+    </div>
+    <div class="controls">
+      <button class="pill-btn" onclick="prevSlide()">◀ Prev</button>
+      <button class="pill-btn active" id="playBtn" onclick="togglePlay()">❚❚ Auto-Slide: ON (8s)</button>
+      <button class="pill-btn" onclick="nextSlide()">Next ▶</button>
+      <button class="pill-btn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="slide-header">
+      <div class="slide-title-group">
+        <span class="slide-title-en" id="slideTitleEn">Coffee Drinks</span>
+        <span class="slide-title-am" id="slideTitleAm">•  ቡና</span>
+      </div>
+      <div class="slide-counter" id="slideCounter">1 / 4</div>
+    </div>
+
+    <div class="items-grid" id="itemsGrid"></div>
+  </main>
+
+  <footer>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="footer-bar">
+      <span>Scan table QR code for mobile menu: <strong>90-plus-coffee.vercel.app</strong></span>
+      <div class="dots" id="dotsContainer"></div>
+      <span id="statusText">Auto-rotating every 8 seconds</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+const SLIDES = [
+  {
+    enTitle: "Coffee Drinks",
+    amTitle: "ቡና",
+    items: [
+      { en: "Jebena (Regular)", am: "የጀበና ቡና (መደበኛ)", price: 50 },
+      { en: "Jebena (Large)", am: "የጀበና ቡና (ትልቅ)", price: 70 },
+      { en: "Filter Coffee (Regular)", am: "ፊልተር ቡና (መደበኛ)", price: 50 },
+      { en: "Filter Coffee (Large)", am: "ፊልተር ቡና (ትልቅ)", price: 70 },
+      { en: "Steam Coffee (Regular)", am: "ስቲም ቡና (መደበኛ)", price: 50 },
+      { en: "Steam Coffee (Large)", am: "ስቲም ቡና (ትልቅ)", price: 70 },
+      { en: "French Press", am: "ፍሬንች ፕሬስ", price: 100 },
+      { en: "Chemex", am: "ኬሜክስ", price: 100 },
+      { en: "V60", am: "ቪ60", price: 100 },
+      { en: "Espresso Shot", am: "ስፕሬሶ ሻት", price: 100 },
+      { en: "Machine Coffee", am: "የማሽን ቡና", price: 120 },
+      { en: "Espresso", am: "ስፕሬሶ", price: 140 }
+    ]
+  },
+  {
+    enTitle: "Other Hot Drinks",
+    amTitle: "ትኩስ መጠጦች",
+    items: [
+      { en: "Tea", am: "ሻይ", price: 50 },
+      { en: "Ginger Tea", am: "የዝንጅብል ሻይ", price: 70 },
+      { en: "Lemon Tea", am: "የሎሚ ሻይ", price: 70 },
+      { en: "Fruit Tea", am: "ፍሩት ሻይ", price: 80 },
+      { en: "Spris", am: "ስፕሪስ", price: 90 },
+      { en: "Americano", am: "አሜሪካኖ", price: 100 },
+      { en: "Macchiato", am: "ማክያቶ", price: 120 },
+      { en: "Peanut Tea", am: "የለውዝ ሻይ", price: 120 },
+      { en: "Fasting Macchiato", am: "የጾም ማክያቶ", price: 140 },
+      { en: "Milk", am: "ወተት", price: 150 },
+      { en: "Milk Tea", am: "ወተት በሻይ", price: 160 },
+      { en: "Cappuccino", am: "ካፑቹኖ", price: 180 },
+      { en: "Coffee Latte", am: "ቡና ላቴ", price: 180 },
+      { en: "Special Tea", am: "ስፔሻል ሻይ", price: 180 }
+    ]
+  },
+  {
+    enTitle: "Special & Iced Drinks",
+    amTitle: "ልዩ እና ቀዝቃዛ መጠጦች",
+    items: [
+      { en: "Iced Coffee", am: "ቡና በበረዶ", price: 140 },
+      { en: "Iced Tea", am: "ሻይ በበረዶ", price: 140 },
+      { en: "Iced Fruit", am: "ፍሩት በበረዶ", price: 150 },
+      { en: "Honey Iced Coffee", am: "ቡና በበረዶ በማር", price: 170 },
+      { en: "Iced Latte", am: "ላቴ በበረዶ", price: 220 },
+      { en: "Iced Caramel Latte", am: "ካራሜል ላቴ በበረዶ", price: 220 }
+    ]
+  },
+  {
+    enTitle: "Soft Drinks & Water",
+    amTitle: "ለስላሳ እና ውሃ",
+    items: [
+      { en: "Bottled Water (1/2 Liter)", am: "የታሸገ ውሃ (1/2 ሊትር)", price: 50 },
+      { en: "Bottled Water (1 Liter)", am: "የታሸገ ውሃ (1 ሊትር)", price: 60 },
+      { en: "Coca Cola", am: "ኮካ ኮላ", price: 80 },
+      { en: "Sprite", am: "ስፕራይት", price: 80 },
+      { en: "Mirinda", am: "ሚሪንዳ", price: 80 },
+      { en: "Pepsi", am: "ፔፕሲ", price: 80 }
+    ]
+  }
+];
+
+const SLIDE_DURATION_MS = 8000;
+let currentIndex = 0;
+let isPlaying = true;
+let elapsed = 0;
+
+function renderDots() {
+  const dots = document.getElementById("dotsContainer");
+  dots.innerHTML = SLIDES.map((_, idx) =>
+    `<div class="dot ${idx === currentIndex ? 'active' : ''}" onclick="goToSlide(${idx})"></div>`
+  ).join("");
+}
+
+function renderSlide(idx) {
+  const grid = document.getElementById("itemsGrid");
+  grid.classList.add("fade-out");
+  setTimeout(() => {
+    const slide = SLIDES[idx];
+    document.getElementById("slideTitleEn").textContent = slide.enTitle;
+    document.getElementById("slideTitleAm").textContent = "•  " + slide.amTitle;
+    document.getElementById("slideCounter").textContent = `${idx + 1} / ${SLIDES.length}`;
+    grid.innerHTML = slide.items.map(item => `
+      <div class="menu-card">
+        <div class="item-names">
+          <div class="name-primary">${item.en}</div>
+          <div class="name-secondary">${item.am}</div>
+        </div>
+        <div class="price-tag">${item.price} ETB</div>
+      </div>
+    `).join("");
+    renderDots();
+    grid.classList.remove("fade-out");
+  }, 220);
+}
+
+function goToSlide(idx) {
+  currentIndex = (idx + SLIDES.length) % SLIDES.length;
+  elapsed = 0;
+  document.getElementById("progressFill").style.width = "0%";
+  renderSlide(currentIndex);
+}
+
+function nextSlide() {
+  goToSlide(currentIndex + 1);
+}
+
+function prevSlide() {
+  goToSlide(currentIndex - 1);
+}
+
+function togglePlay() {
+  isPlaying = !isPlaying;
+  const btn = document.getElementById("playBtn");
+  const status = document.getElementById("statusText");
+  if (isPlaying) {
+    btn.textContent = "❚❚ Auto-Slide: ON (8s)";
+    btn.classList.add("active");
+    status.textContent = "Auto-rotating every 8 seconds";
+  } else {
+    btn.textContent = "▶ Auto-Slide: PAUSED";
+    btn.classList.remove("active");
+    status.textContent = "Paused — use Prev / Next or Left / Right keys";
+  }
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") nextSlide();
+  if (e.key === "ArrowLeft") prevSlide();
+  if (e.key === " ") { e.preventDefault(); togglePlay(); }
+});
+
+setInterval(() => {
+  if (!isPlaying) return;
+  elapsed += 100;
+  const pct = Math.min(100, (elapsed / SLIDE_DURATION_MS) * 100);
+  document.getElementById("progressFill").style.width = pct + "%";
+  if (elapsed >= SLIDE_DURATION_MS) {
+    nextSlide();
+  }
+}, 100);
+
+renderSlide(0);
+</script>
+</body>
+</html>
